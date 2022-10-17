@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [master]
+    branches: [feat/track]
   pull_request:
     branches: [master]
 
@@ -27,6 +27,8 @@ jobs:
 
       - name: Use Node.js
         uses: actions/setup-node@v2
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_GITHUB_AUTH_TOKEN }}
         with:
           node-version: 18.x
           cache: 'pnpm'
@@ -44,6 +46,8 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_GITHUB_AUTH_TOKEN }}
 
       - name: Lint
         run: |
